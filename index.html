@@ -299,7 +299,7 @@
     <p class="lead">Дозволяє обрати один варіант зі списку, що випадає.</p>
     <ul>
       <li>Використовується для вибору країни, налаштувань, фільтрів.</li>
-      <li>Може підтримувати одинарний або множинний вибір.</li>
+      <li>Звичайний список дозволяє вибрати один варіант; список з атрибутом <code>multiple</code> дозволяє вибрати кілька (нижній приклад).</li>
     </ul>
     <div class="demo">
       <div class="box"><span class="cap">Країна:</span>
@@ -308,17 +308,20 @@
         <select><option>Червоний</option><option>Синій</option><option>Зелений</option></select></div>
       <div class="box"><span class="cap">Фрукт:</span>
         <select><option>Яблуко</option><option>Банан</option><option>Апельсин</option></select></div>
+      <div class="box"><span class="cap">Інтереси (множинний вибір, Ctrl + клік):</span>
+        <select multiple size="3"><option>Спорт</option><option>Музика</option><option>Мистецтво</option></select></div>
     </div>
   </section>
 
   <section class="block" id="grid">
     <h2><span class="num">10</span>Data grid</h2>
-    <p class="lead">Відображає табличні дані з сортуванням, фільтрацією та редагуванням. Клікніть на заголовок, щоб відсортувати.</p>
+    <p class="lead">Відображає табличні дані. Клікніть на заголовок стовпця, щоб відсортувати таблицю за ним.</p>
     <ul>
       <li>Використовується в таблицях, адмін-панелях, звітах.</li>
-      <li>Підтримує пагінацію, пошук і редагування «на місці».</li>
+      <li>На цій сторінці реалізовано сортування за заголовком і пошук (поле нижче фільтрує рядки всіх таблиць). Пагінація і редагування «на місці» — типові можливості цього елемента, тут не показані.</li>
     </ul>
-    <div class="demo">
+    <div class="demo" style="grid-column: 1 / -1;">
+      <div class="box" style="grid-column: 1 / -1;"><input type="text" id="gridSearch" placeholder="Пошук у таблицях..."></div>
       <div class="box"><table class="grid">
         <thead><tr><th>Ім'я</th><th>Вік</th></tr></thead>
         <tbody><tr><td>Анна</td><td>22</td></tr><tr><td>Іван</td><td>25</td></tr></tbody></table></div>
@@ -362,6 +365,14 @@
         rows.forEach(r => body.appendChild(r));
         asc = !asc;
       });
+    });
+  });
+
+  // Пошук: фільтрує рядки всіх таблиць за введеним текстом
+  document.getElementById('gridSearch').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('table.grid tbody tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
     });
   });
 </script>
